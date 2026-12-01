@@ -8,9 +8,21 @@ project(analysis_utils VERSION 0.1.0 LANGUAGES CXX)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
+include(FetchContent)
+
+# we need to 'fetch' the fmt library
+
 
 add_library(analysis_utils INTERFACE)
 add_library(analysis_utils::analysis_utils ALIAS analysis_utils)
+
+FetchContent_Declare(
+  fmt
+  GIT_REPOSITORY https://github.com/fmtlib/fmt
+  GIT_TAG        e69e5f977d458f2650bb346dadf2ad30c5320281) # 10.2.1
+FetchContent_MakeAvailable(fmt)
+
+target_link_libraries(analysis_utils INTERFACE fmt::fmt)
 
 target_include_directories(analysis_utils INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
