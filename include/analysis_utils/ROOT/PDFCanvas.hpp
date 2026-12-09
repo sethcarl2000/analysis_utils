@@ -41,13 +41,18 @@ public:
         canvas = new TCanvas; 
     }    
 
-    ~PDFCanvas() {
+    /// @brief Close the current pdf 
+    void close() {
         if (!canvas) {
-            throw std::logic_error("in <PDFCanvas(dtor)>: canvas ptr is null."); 
+            throw std::runtime_error("in <PDFCanvas::close>: canvas is null"); 
         }
-        
-        fmt::printf("in <PDFCanvas(dtor)>: saving pdf '{}', which has {} pages.\n", path, n_pages); 
         canvas->Print(TString(path+"]"));
+    }
+
+    ~PDFCanvas() noexcept {
+        try { close(); } catch (const std::exception& e) {
+            // it's probably ok if the canvas is null here; the program might just be exiting. 
+        }
     }
 
     /// @return ptr to underlying TCanvas
